@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Can you guess what the highlighted Korean word means? Try a question from a friend.">
+  <meta property="og:title" content="A Korean question from a friend">
+  <meta property="og:description" content="Read a Korean sentence and choose what the highlighted word means.">
+  <meta property="og:image" content="https://wordarrival.com/learn-korean/question.png">
+  <title>A Korean question from a friend · WordArrival</title>
+  <link rel="icon" href="swallow.png">
+  <style>
+    :root{color-scheme:light;--ink:#172f48;--red:#a43b29;--line:#d2c6ae}
+    *{box-sizing:border-box}body{margin:0;background:#f6efdf;color:var(--ink);font:1rem/1.55 system-ui,sans-serif}
+    main,footer,header{width:min(92%,40rem);margin:auto}
+    header{display:flex;align-items:center;gap:.55rem;padding:1.25rem 0;font-weight:700}
+    header img{width:2.25rem;height:2.25rem}main{position:relative;background:#fffaf0;border:1px solid var(--line);border-radius:1rem;overflow:hidden;padding:clamp(1.2rem,4vw,2.3rem)}
+    main:before{content:"";position:absolute;inset:0 0 auto;height:5px;background:repeating-linear-gradient(115deg,var(--red) 0 12px,transparent 12px 25px,var(--ink) 25px 37px,transparent 37px 50px)}
+    h1{font-size:clamp(1.5rem,4.5vw,2.25rem);line-height:1.42;margin:.7rem 0 1.2rem;word-break:keep-all;overflow-wrap:anywhere}
+    h2{font-size:1.12rem;margin:1.1rem 0 .6rem}strong.target{text-decoration:underline;text-decoration-color:var(--red);text-underline-offset:.16em}
+    .level,footer{color:#525f67;font-size:.9rem}#choices{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.55rem}
+    button{font:inherit;font-weight:600;color:var(--ink);padding:.6rem;background:white;border:1px solid var(--line);border-radius:.45rem;cursor:pointer}
+    button:hover:enabled{border-color:var(--ink)}button:disabled{cursor:default;color:#566069}button.right{background:#e4f1e7;color:#205438;border-color:#63866d}button.wrong{background:#f7e4d9;color:#853724}
+    #result{margin-top:1.25rem;border-top:1px solid var(--line)}#result p{margin:.45rem 0}
+    #share{background:var(--red);color:white;margin-top:.7rem}a{color:var(--ink);text-underline-offset:.2em}footer{display:flex;gap:1.1rem;flex-wrap:wrap;padding:1rem 0}
+    :focus-visible{outline:3px solid #19649a;outline-offset:3px}[hidden]{display:none!important}#manual{width:100%;font:inherit}
+    @media(max-width:380px){#choices{grid-template-columns:1fr}}
+  </style>
+</head>
+<body>
+  <header><img src="swallow.png" alt="">WordArrival – Learn Korean</header>
+  <main>
+    <p id="status" role="status">Opening your question…</p>
+    <section id="question" hidden>
+      <span class="level" id="level"></span>
+      <h1 lang="ko" id="sentence"></h1>
+      <h2 id="prompt"></h2>
+      <div id="choices" role="group" aria-labelledby="prompt"></div>
+      <section id="result" aria-live="polite" hidden>
+        <h2 id="feedback"></h2><p id="translation"></p><p id="form"></p><p id="explanation"></p>
+        <button type="button" id="share">Send this question to a friend</button>
+        <input id="manual" aria-label="Question link to copy" readonly hidden>
+      </section>
+    </section>
+    <noscript>This question needs JavaScript. Enable it and reload the page.</noscript>
+  </main>
+  <footer><a href="./">Get WordArrival for Mac</a><a href="credits/Credits.html">Vocabulary credits</a></footer>
+  <script>
+    const el = id => document.getElementById(id);
+    function unavailable(message) {
+      el("question").hidden = true;
+      el("status").hidden = false;
+      el("status").textContent = message;
+    }
+    const match = /^#v1\.([0-9a-f]{16})\.([0-3]{4})$/.exec(location.hash);
+    if (!match || new Set(match[2]).size !== 4) {
+      unavailable("This link is incomplete. Ask your friend to copy and send the full question link.");
+    } else {
+      window.loadChallenges = function(entries) {
+        const e = entries[match[1]];
+        if (!e) return unavailable("We couldn’t find that question. Ask your friend to send the link again.");
+        el("level").textContent = e.level[0].toUpperCase() + e.level.slice(1);
+        const start = e.sentence.indexOf(e.target);
+        const target = document.createElement("strong");
+        target.className = "target";
+        target.textContent = e.target;
+        el("sentence").append(e.sentence.slice(0, start), target, e.sentence.slice(start + e.target.length));
+        el("prompt").textContent = "What does “" + e.target + "” mean here?";
+        function answer(selected) {
+          for (const b of el("choices").children) {
+            b.disabled = true;
+            if (Number(b.value) === e.correct) b.className = "right";
+            else if (Number(b.value) === selected) b.className = "wrong";
+          }
+          el("feedback").textContent = (selected === e.correct ? "That’s right! " : "Correct answer · ") + e.choices[e.correct];
+          el("translation").textContent = e.translation;
+          el("form").textContent = "Dictionary form · " + e.lemma;
+          el("explanation").textContent = e.explanation;
+          el("result").hidden = false;
+        }
+        for (const digit of match[2]) {
+          const i = Number(digit);
+          const button = document.createElement("button");
+          button.type = "button"; button.value = digit; button.textContent = e.choices[i];
+          button.addEventListener("click", () => answer(i));
+          el("choices").append(button);
+        }
+        el("share").addEventListener("click", async () => {
+          try {
+            await navigator.clipboard.writeText(location.href);
+            el("share").textContent = "Link copied! Paste it into a chat.";
+          } catch {
+            const input = el("manual");
+            input.value = location.href; input.hidden = false; input.select();
+            el("share").textContent = "Copy the selected link below";
+          }
+        });
+        el("status").hidden = true;
+        el("question").hidden = false;
+      };
+      const script = document.createElement("script");
+      script.src = "questions/v1-" + match[1][0] + ".js";
+      script.onerror = () => unavailable("The question couldn’t load. Check your connection and reload this page.");
+      document.head.append(script);
+    }
+    window.addEventListener("hashchange", () => location.reload());
+  </script>
+</body>
+</html>
