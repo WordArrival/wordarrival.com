@@ -3,10 +3,10 @@
   const counter = document.getElementById('download-count');
   if (!counter) return;
 
-  const cacheKey = 'wordarrival.learn-korean.dmg-downloads.v1';
+  const cacheKey = 'wordarrival.com.learn-korean.dmg-downloads.v2';
   const maxAge = 15 * 60 * 1000;
   const installer = /^WordArrival-Learn-Korean-\d+\.\d+\.\d+-arm64\.dmg$/;
-  const endpoint = 'https://api.github.com/repos/WordArrival/wordarrival/releases';
+  const endpoint = 'https://api.github.com/repos/WordArrival/wordarrival.com/releases';
 
   function render(total, checkedAt) {
     if (total === null) {

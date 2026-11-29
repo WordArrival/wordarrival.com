@@ -46,7 +46,12 @@ h2 { font: 500 clamp(2rem,4vw,3.2rem)/1.02 var(--serif); letter-spacing: -.045em
 .facts dt { font-weight: 650 } .facts dd { color: var(--muted) }
 .preview { display:block; background:#e4ece4; padding: clamp(1rem,3.2vw,3rem); border: 1px solid #c8d5cc; border-radius: .5rem; }
 .preview img { width: 100%; height: auto; display: block; border-radius: .67rem; box-shadow: 0 .4rem 1.4rem #1f393126 }
-.install { padding: 1.3rem 0 }
+.install { padding: clamp(2rem, 4.5vw, 4.25rem) 0; max-width: 56rem }
+.install h3 { margin-top: 2rem; font-size: 1.2rem; line-height: 1.35 }
+.install ol { max-width: 50rem; margin: 1rem 0; padding-inline-start: 1.65rem }
+.install li { padding-inline-start: .25rem; margin-block: .5rem }
+.install li::marker { color: var(--teal); font-weight: 650 }
+.install details { border-top: 1px solid var(--line); margin-top: 1.5rem; padding-top: 1rem }
 summary { font-weight: 650; cursor: pointer; width: fit-content }
 .install p { color: var(--muted); max-width: 53rem; margin-top: .75rem }
 footer { border-top: 1px solid var(--line); padding-block: 1.35rem 2rem }
