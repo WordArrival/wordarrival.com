@@ -58,7 +58,7 @@
     </section>
     <noscript>This question needs JavaScript. Enable it and reload the page.</noscript>
   </main>
-  <footer><a href="./">Get WordArrival for Mac</a><a href="credits/Credits.html">Vocabulary credits</a></footer>
+  <footer><a href="index.html">Get WordArrival for Mac</a><a href="credits/Credits.html">Vocabulary credits</a></footer>
   <script>
     const el = id => document.getElementById(id);
     function unavailable(message) {
@@ -100,12 +100,13 @@
           el("choices").append(button);
         }
         el("share").addEventListener("click", async () => {
+          const shareURL = "https://wordarrival.com/learn-korean/q.html" + location.hash;
           try {
-            await navigator.clipboard.writeText(location.href);
+            await navigator.clipboard.writeText(shareURL);
             el("share").textContent = "Link copied! Paste it into a chat.";
           } catch {
             const input = el("manual");
-            input.value = location.href; input.hidden = false; input.select();
+            input.value = shareURL; input.hidden = false; input.select();
             el("share").textContent = "Copy the selected link below";
           }
         });
