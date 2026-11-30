@@ -3,29 +3,24 @@
   const counter = document.getElementById('download-count');
   if (!counter) return;
 
-  const cacheKey = 'wordarrival.com.learn-korean.dmg-downloads.v3';
+  const cacheKey = 'wordarrival.com.learn-korean.dmg-downloads.v4';
   const maxAge = 15 * 60 * 1000;
   const installer = /^WordArrival-Learn-Korean-\d+\.\d+\.\d+-arm64(?:-Notarized)?\.dmg$/;
   const endpoint = 'https://api.github.com/repos/WordArrival/wordarrival.com/releases';
 
   function render(total, checkedAt) {
-    if (total === null) {
-      counter.hidden = true;
-      return;
-    }
     const number = total.toLocaleString('en-US');
-    counter.querySelector('[data-count-label]').textContent =
-      number + (total === 1 ? ' Mac download' : ' Mac downloads');
-    counter.title = 'Learn Korean for Mac · Downloads across all versions · Checked ' +
-      new Date(checkedAt).toLocaleString();
-    counter.hidden = false;
+    counter.textContent = number + (total === 1 ? ' Mac download' : ' Mac downloads');
+    counter.title = 'Direct Mac installer downloads across all versions. Last checked ' +
+      new Date(checkedAt).toLocaleString() + '.';
   }
 
+  const snapshotTime = Date.parse(counter.dataset.checkedAt);
   try {
     const saved = JSON.parse(localStorage.getItem(cacheKey));
-    if (saved && Number.isSafeInteger(saved.checkedAt) && saved.checkedAt > 0 &&
+    if (saved && Number.isSafeInteger(saved.checkedAt) && saved.checkedAt >= snapshotTime &&
         saved.checkedAt <= Date.now() &&
-        (saved.total === null || (Number.isSafeInteger(saved.total) && saved.total >= 0))) {
+        Number.isSafeInteger(saved.total) && saved.total >= 0) {
       render(saved.total, saved.checkedAt);
       if (Date.now() - saved.checkedAt < maxAge) return;
     }
@@ -56,7 +51,8 @@
       }
       if (releases.length < 100) break;
     }
-    const total = assets.size ? Array.from(assets.values()).reduce((sum, count) => sum + count, 0) : null;
+    if (!assets.size) return;
+    const total = Array.from(assets.values()).reduce((sum, count) => sum + count, 0);
     const checkedAt = Date.now();
     render(total, checkedAt);
     try { localStorage.setItem(cacheKey, JSON.stringify({ total, checkedAt })); } catch {}
