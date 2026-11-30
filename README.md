@@ -2,7 +2,7 @@
 
 I’m a Korean translator, and I built WordArrival for my wife, who’s learning Korean. It’s a free desktop app for people who can read Hangul and want to learn what Korean words mean in everyday sentences.
 
-**[Try a question in your browser](https://wordarrival.com/learn-korean/q.html#v1.fdf5494dd057781a.2301)** · **[Download for Mac and see installation instructions](https://wordarrival.com/)**
+**[Try a question in your browser](https://wordarrival.com/learn-korean/q.html#v1.fdf5494dd057781a.2301)** · **[Download for Mac](https://wordarrival.com/#downloads)** · **[Get it from the Microsoft Store](https://apps.microsoft.com/store/detail/9NZ8K671JN5Z)**
 
 ## Try a sentence
 
@@ -25,7 +25,7 @@ What does **미뤘어요** mean here? Pick one: *postponed*, *canceled*, *planne
 - After answering, see the translation, the dictionary form, and a short explanation. Select **Listen** to hear the sentence in Korean.
 - Explore 1,904 headwords across 5,000 sentences at beginner, intermediate, or advanced level. Revisit tricky meanings in **Review**.
 
-The Mac app runs on Apple Silicon with macOS 13 or later. The Windows edition has been submitted to the Microsoft Store for review.
+The Mac app runs on Apple Silicon with macOS 13 or later. The Windows edition is available for Windows 10 and 11 in the Microsoft Store.
 
 ## Feedback
 

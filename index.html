@@ -3,15 +3,15 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>WordArrival – Learn Korean for Mac</title>
-  <meta name="description" content="A Korean sentence at your desk. Learn words in context with 5,000 example sentences on your Mac, or try a question in your browser.">
+  <title>WordArrival – Learn Korean for Mac and Windows</title>
+  <meta name="description" content="A Korean sentence at your desk. Learn words in context with 5,000 example sentences on Mac and Windows, or try a question in your browser.">
   <link rel="canonical" href="https://wordarrival.com/">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="WordArrival">
   <meta property="og:locale" content="en_US">
   <meta property="og:url" content="https://wordarrival.com/">
   <meta property="og:title" content="WordArrival – Learn Korean, one sentence at a time.">
-  <meta property="og:description" content="Read a Korean sentence, guess the highlighted word, and hear it aloud. Try a question in your browser or get the app for Mac.">
+  <meta property="og:description" content="Read a Korean sentence, guess the highlighted word, and hear it aloud. Try a question in your browser or get the free app for Mac or Windows.">
   <meta property="og:image" content="https://wordarrival.com/learn-korean/seoul-postcard-v1.jpg">
   <meta property="og:image:secure_url" content="https://wordarrival.com/learn-korean/seoul-postcard-v1.jpg">
   <meta property="og:image:type" content="image/jpeg">
@@ -20,52 +20,12 @@
   <meta property="og:image:alt" content="A swallow carrying a red envelope above the rooftops of Seoul.">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="WordArrival – Learn Korean, one sentence at a time.">
-  <meta name="twitter:description" content="Read a Korean sentence, guess the highlighted word, and hear it aloud. Try a question in your browser or get the app for Mac.">
+  <meta name="twitter:description" content="Read a Korean sentence, guess the highlighted word, and hear it aloud. Try a question in your browser or get the free app for Mac or Windows.">
   <meta name="twitter:image" content="https://wordarrival.com/learn-korean/seoul-postcard-v1.jpg">
   <meta name="twitter:image:alt" content="A swallow carrying a red envelope above the rooftops of Seoul.">
   <link rel="icon" href="learn-korean/swallow.png" type="image/png">
-  <link rel="stylesheet" href="learn-korean/site-v2.css">
-  <script defer src="learn-korean/download-count.js"></script>
-<style>
-header > nav.frame {
-  display: grid; grid-template-columns: minmax(0,1fr) auto auto; align-items: center;
-  column-gap: clamp(.8rem,2vw,1.75rem);
-}
-@media (max-width: 36rem) {
-  header > nav.frame {
-    grid-template-columns: minmax(0,1fr) auto; height: auto; min-height: 0;
-    padding-block: .65rem .55rem; row-gap: .35rem;
-  }
-  header > nav.frame > .brand { grid-column: 1; grid-row: 1; justify-self: start; }
-  header > nav.frame > .wa-instagram { grid-column: 2; grid-row: 1; }
-  header > nav.frame > .links { grid-column: 1 / -1; grid-row: 2; justify-content: flex-start; flex-wrap: wrap; gap: .35rem 1rem; }
-  header nav .links .install-link { display: inline-block; }
-}
-header .wa-instagram {
-  display: inline-flex; align-items: center; justify-content: center; gap: .5rem;
-  min-height: 44px; padding: .35rem .95rem .35rem .48rem; box-sizing: border-box;
-  border: 1px solid #d297aa; border-radius: 999px; background: #fff0f3;
-  color: #692849; font: 700 .96rem/1.2 -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-  text-decoration: none; white-space: nowrap; justify-self: end;
-}
-header .wa-instagram:hover { background: #ffe0e9; border-color: #aa5577; }
-header .wa-instagram:focus-visible { outline: 3px solid #74365e; outline-offset: 3px; }
-.wa-instagram .wa-camera {
-  display: inline-grid; place-items: center; position: relative; flex: 0 0 auto;
-  width: 1.85rem; height: 1.85rem; border-radius: 30%; color: white;
-  background: radial-gradient(ellipse at 12% 112%, #ffcf62 5%, #f27847 26%, #dc3977 54%, #92319a 82%, #653aa3);
-}
-.wa-camera .wa-lens { position: relative; display: grid; place-items: center; box-sizing: border-box;
-  width: 66%; height: 66%; border: 2px solid currentColor; border-radius: 30%; }
-.wa-camera .wa-lens::before { content: ""; box-sizing: border-box; width: 55%; height: 55%;
-  border: 1.7px solid currentColor; border-radius: 50%; }
-.wa-camera .wa-lens::after { content: ""; position: absolute; right: 10%; top: 9%;
-  width: 2.5px; height: 2.5px; background: currentColor; border-radius: 50%; }
-@media (forced-colors: active) {
-  header .wa-instagram { border-color: LinkText; color: LinkText; }
-  .wa-instagram .wa-camera { color: LinkText; }
-}
-</style>
+  <link rel="stylesheet" href="learn-korean/site-v2.css?v=desktop-1">
+  <script defer src="learn-korean/download-count.js?v=desktop-1"></script>
 </head>
 <body>
   <header><nav class="frame" aria-label="Main navigation">
@@ -80,12 +40,18 @@ header .wa-instagram:focus-visible { outline: 3px solid #74365e; outline-offset:
     <section class="hero" aria-labelledby="headline">
       <div class="copy">
         <h1 id="headline"><span class="first">Learn Korean,</span> <span class="second">one sentence at a time.</span></h1>
-        <p class="intro">A Korean sentence arrives in the corner of your Mac. Read it, guess what the highlighted word means, and pick up where you left off.</p>
-        <div class="actions">
-          <a class="download" href="https://github.com/WordArrival/wordarrival.com/releases/download/learn-korean-v1.0.2/WordArrival-Learn-Korean-1.0.2-arm64.dmg"><span aria-hidden="true">↓</span> Download for Mac</a>
-          <a class="textlink" href="learn-korean/q.html#v1.fdf5494dd057781a.2301">Try a question <span aria-hidden="true">↗</span></a>
+        <p class="intro">A Korean sentence arrives in the corner of your screen. Read it, guess what the highlighted word means, and pick up where you left off.</p>
+        <div class="download-options" id="downloads">
+          <div class="download-option">
+            <a class="download" href="https://github.com/WordArrival/wordarrival.com/releases/download/learn-korean-v1.0.2/WordArrival-Learn-Korean-1.0.2-arm64-Notarized.dmg">Download for Mac</a>
+            <small>Apple silicon · macOS 13 or later</small>
+          </div>
+          <div class="download-option">
+            <a class="download download-windows" href="https://apps.microsoft.com/store/detail/9NZ8K671JN5Z">Download for Windows</a>
+            <small>Windows 10 or 11 · Microsoft Store</small>
+          </div>
         </div>
-        <p class="requirements">Version 1.0.2 · Apple Silicon · macOS 13 or later<span id="download-count" hidden> <span aria-hidden="true">·</span> <span data-count-label></span></span> · <a href="#first-launch">Trouble opening the app?</a></p>
+        <p class="try-question"><a class="textlink" href="learn-korean/q.html#v1.fdf5494dd057781a.2301">Try a question in your browser</a></p>
       </div>
       <figure class="postcard"><img src="learn-korean/seoul-postcard-v1.jpg" width="1200" height="630" alt="A swallow carrying a red letter over Seoul’s tiled rooftops and Namsan Tower."></figure>
     </section>
@@ -104,26 +70,26 @@ header .wa-instagram:focus-visible { outline: 3px solid #74365e; outline-offset:
     </section>
     <section class="install" id="install" aria-labelledby="install-title">
       <h2 id="install-title">How to install</h2>
-      <ol>
-        <li>Open the downloaded <strong>.dmg</strong> file in Finder. Drag <strong>WordArrival – Learn Korean</strong> onto <strong>Applications</strong>. If you’re updating, quit the running app before replacing it.</li>
-        <li>Open Finder → <strong>Applications</strong> and double-click <strong>WordArrival – Learn Korean</strong>.</li>
-        <li>Look for the envelope marked <strong lang="ko">한</strong> in the menu bar. Choose <strong>Study a sentence</strong> to try it, or <strong>Interval</strong> to set your schedule.</li>
-      </ol>
-      <h3 id="first-launch">If macOS can’t verify the app</h3>
-      <p>Version 1.0.2 hasn’t been notarized by Apple. If you downloaded it from the <a href="https://github.com/WordArrival/wordarrival.com/releases/tag/learn-korean-v1.0.2">official WordArrival release</a> and trust this copy, you can approve its first launch.</p>
-      <ol>
-        <li>Try opening WordArrival once from <strong>Applications</strong>, then dismiss the verification alert.</li>
-        <li>Open <strong>Apple menu → System Settings → Privacy &amp; Security</strong>. Scroll to <strong>Security</strong> and find the message naming WordArrival.</li>
-        <li>Click <strong>Open Anyway</strong> beside that message, authenticate if asked, and confirm that you want to open the app. If the button is missing, try opening the app again and return to Settings within an hour.</li>
-      </ol>
-      <p><a href="https://support.apple.com/en-us/102445">Apple’s guide to opening downloaded apps</a></p>
-      <details>
-        <summary>Disk image won’t open, or a different warning appeared?</summary>
-        <p>If the DMG won’t open or macOS says the app is damaged, delete that download and get a fresh DMG from <a href="https://github.com/WordArrival/wordarrival.com/releases/tag/learn-korean-v1.0.2">Assets on GitHub</a>. If macOS warns that the app will damage your computer, stop and move it to the Trash.</p>
-        <p>If macOS says the app is incompatible, check <strong>Apple menu → About This Mac</strong>. This build requires an Apple silicon chip and macOS 13 or later.</p>
-      </details>
+      <div class="install-columns">
+        <div>
+          <h3>Mac</h3>
+          <ol>
+            <li><a href="https://github.com/WordArrival/wordarrival.com/releases/download/learn-korean-v1.0.2/WordArrival-Learn-Korean-1.0.2-arm64-Notarized.dmg">Download the Mac disk image</a>. Open it and drag <strong>WordArrival – Learn Korean</strong> to <strong>Applications</strong>. If you’re updating, quit the app first.</li>
+            <li>Open WordArrival from Applications. Click the envelope marked <strong lang="ko">한</strong> in the menu bar and choose <strong>Study a sentence</strong>.</li>
+          </ol>
+          <p>Mac version 1.0.2 is signed by the developer and notarized by Apple.</p>
+          <p id="download-count" hidden><span data-count-label></span></p>
+        </div>
+        <div>
+          <h3>Windows</h3>
+          <ol>
+            <li>Open <a href="https://apps.microsoft.com/store/detail/9NZ8K671JN5Z">WordArrival in the Microsoft Store</a> and install the app.</li>
+            <li>Launch WordArrival from the Start menu. Double-click its icon near the clock to try a question. If you don’t see it, open the hidden icons.</li>
+          </ol>
+        </div>
+      </div>
     </section>
   </main>
-  <footer><div class="frame footer"><span>WordArrival – Learn Korean</span><a href="https://www.instagram.com/wordarrival.official/">Instagram @wordarrival.official</a><a href="https://github.com/WordArrival/wordarrival.com/releases/tag/learn-korean-v1.0.2">View release on GitHub</a></div></footer>
+  <footer><div class="frame footer"><span>WordArrival – Learn Korean</span><a href="https://www.instagram.com/wordarrival.official/">Instagram @wordarrival.official</a><a href="https://github.com/WordArrival/wordarrival.com/releases/tag/learn-korean-v1.0.2">Mac release notes</a></div></footer>
 </body>
 </html>

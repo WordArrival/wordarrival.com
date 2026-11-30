@@ -3,9 +3,9 @@
   const counter = document.getElementById('download-count');
   if (!counter) return;
 
-  const cacheKey = 'wordarrival.com.learn-korean.dmg-downloads.v2';
+  const cacheKey = 'wordarrival.com.learn-korean.dmg-downloads.v3';
   const maxAge = 15 * 60 * 1000;
-  const installer = /^WordArrival-Learn-Korean-\d+\.\d+\.\d+-arm64\.dmg$/;
+  const installer = /^WordArrival-Learn-Korean-\d+\.\d+\.\d+-arm64(?:-Notarized)?\.dmg$/;
   const endpoint = 'https://api.github.com/repos/WordArrival/wordarrival.com/releases';
 
   function render(total, checkedAt) {
@@ -15,8 +15,8 @@
     }
     const number = total.toLocaleString('en-US');
     counter.querySelector('[data-count-label]').textContent =
-      number + (total === 1 ? ' download' : ' downloads');
-    counter.title = 'Learn Korean for Mac · GitHub release downloads across all versions · Checked ' +
+      number + (total === 1 ? ' Mac download' : ' Mac downloads');
+    counter.title = 'Learn Korean for Mac · Downloads across all versions · Checked ' +
       new Date(checkedAt).toLocaleString();
     counter.hidden = false;
   }
