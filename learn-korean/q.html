@@ -3,13 +3,13 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Can you guess what the highlighted Korean word means? Try a question from a friend.">
+  <meta name="description" content="Try a short Korean vocabulary question shared by a friend.">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="WordArrival">
   <meta property="og:locale" content="en_US">
   <meta property="og:url" content="https://wordarrival.com/learn-korean/q.html">
   <meta property="og:title" content="A Korean question from a friend · WordArrival">
-  <meta property="og:description" content="What does the highlighted Korean word mean? Choose an answer to find out.">
+  <meta property="og:description" content="Choose an answer to a short Korean vocabulary question from a friend.">
   <meta property="og:image" content="https://wordarrival.com/learn-korean/seoul-postcard-v1.jpg">
   <meta property="og:image:secure_url" content="https://wordarrival.com/learn-korean/seoul-postcard-v1.jpg">
   <meta property="og:image:type" content="image/jpeg">
@@ -18,7 +18,7 @@
   <meta property="og:image:alt" content="A swallow carrying a red envelope above the rooftops of Seoul.">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="A Korean question from a friend · WordArrival">
-  <meta name="twitter:description" content="What does the highlighted Korean word mean? Choose an answer to find out.">
+  <meta name="twitter:description" content="Choose an answer to a short Korean vocabulary question from a friend.">
   <meta name="twitter:image" content="https://wordarrival.com/learn-korean/seoul-postcard-v1.jpg">
   <meta name="twitter:image:alt" content="A swallow carrying a red envelope above the rooftops of Seoul.">
   <title>A Korean question from a friend · WordArrival</title>
@@ -52,6 +52,7 @@
       <div id="choices" role="group" aria-labelledby="prompt"></div>
       <section id="result" aria-live="polite" hidden>
         <h2 id="feedback"></h2><p id="translation"></p><p id="form"></p><p id="explanation"></p>
+        <p id="next-review" hidden><a href="/learn-korean/q.html#v3.630eb80db0510dc1.2031">Try this word in a fill-in-the-blank review →</a></p>
         <button type="button" id="share">Send this question to a friend</button>
         <input id="manual" aria-label="Question link to copy" readonly hidden>
       </section>
@@ -66,22 +67,35 @@
       el("status").hidden = false;
       el("status").textContent = message;
     }
-    const match = /^#v[12]\.([0-9a-f]{16})\.([0-3]{4})$/.exec(location.hash);
+    const match = /^#v[1234]\.([0-9a-f]{16})\.([0-3]{4})$/.exec(location.hash);
     if (!match || new Set(match[2]).size !== 4) {
       unavailable("This link is incomplete. Ask your friend to copy and send the full question link.");
     } else {
-      if (location.hash.startsWith("#v2.")) el("credits").href = "credits-v2/Credits.html";
+      const isReview = location.hash.startsWith("#v3.");
+      if (!location.hash.startsWith("#v1.")) el("credits").href = "credits-v2/Credits.html";
       window.loadChallenges = function(entries) {
         const e = entries[match[1]];
         if (!e) return unavailable("We couldn’t find that question. Ask your friend to send the link again.");
         el("level").textContent = e.level[0].toUpperCase() + e.level.slice(1);
-        const start = e.sentence.indexOf(e.target);
-        const target = document.createElement("strong");
-        target.className = "target";
-        target.textContent = e.target;
-        el("sentence").append(e.sentence.slice(0, start), target, e.sentence.slice(start + e.target.length));
-        el("prompt").textContent = "What does “" + e.target + "” mean here?";
+        function showSentence(before, focus, after) {
+          const target = document.createElement("strong");
+          target.className = "target";
+          target.textContent = focus;
+          el("sentence").replaceChildren(before, target, after);
+        }
+        if (isReview) {
+          el("sentence").textContent = e.prompt;
+          el("prompt").textContent = "Which expression fits the blank?";
+        } else {
+          const start = e.sentence.indexOf(e.target);
+          showSentence(e.sentence.slice(0, start), e.target, e.sentence.slice(start + e.target.length));
+          el("prompt").textContent = "What does “" + e.target + "” mean here?";
+        }
         function answer(selected) {
+          if (isReview) {
+            const [before, after] = e.prompt.split("____");
+            showSentence(before, e.choices[e.correct], after);
+          }
           for (const b of el("choices").children) {
             b.disabled = true;
             if (Number(b.value) === e.correct) b.className = "right";
@@ -90,13 +104,15 @@
           el("feedback").textContent = (selected === e.correct ? "That’s right! " : "Correct answer · ") + e.choices[e.correct];
           el("translation").textContent = e.translation;
           el("form").textContent = "Dictionary form · " + e.lemma;
-          el("explanation").textContent = e.explanation;
+          el("explanation").textContent = e.explanation || "";
+          el("next-review").hidden = location.hash !== "#v2.630eb80db0510dc1.2301";
           el("result").hidden = false;
         }
         for (const digit of match[2]) {
           const i = Number(digit);
           const button = document.createElement("button");
           button.type = "button"; button.value = digit; button.textContent = e.choices[i];
+          if (isReview) button.lang = "ko";
           button.addEventListener("click", () => answer(i));
           el("choices").append(button);
         }

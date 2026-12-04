@@ -1,0 +1,1 @@
+window.loadChallenges({"6924d42e72ea4771":{"level":"intermediate","lemma":"위치하다","sentence":"이 박물관은 시청 바로 맞은편에 위치해 있습니다.","target":"위치해","translation":"This museum is located directly across from city hall.","explanation":"Here 위치하다 means be located.","choices":["adapt","be located","send","tackle"],"correct":1}});
